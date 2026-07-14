@@ -212,7 +212,7 @@ function clearFilters() {
 
 async function loadDashboard() {
   try {
-    const response = await fetch("data/pendencias.json?v=1.0.2", { cache: "no-store" });
+    const response = await fetch("data/pendencias.json?v=1.0.3", { cache: "no-store" });
 
     if (!response.ok) {
       throw new Error(`Falha ao carregar a base: HTTP ${response.status}`);
@@ -225,8 +225,8 @@ async function loadDashboard() {
       row => String(row.STATUS || "").trim().toLowerCase() === "pendente"
     );
 
-    elements.competencia.textContent =
-      `Visão consolidada de ${state.metadata.competencia || "competência não informada"} — Contas a Receber, Contas a Pagar e Cartão`;
+    elements.competencia.innerHTML =
+      `<strong>Competência analisada</strong><br>${state.metadata.competencia || "Competência não informada"}`;
 
     elements.lastUpdate.textContent =
       state.metadata.gerado_em ? `Dados gerados em ${state.metadata.gerado_em}` : "";
