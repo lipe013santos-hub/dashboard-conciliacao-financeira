@@ -1,4 +1,3 @@
-\
 "use strict";
 
 const HOLIDAYS = new Set([
@@ -195,8 +194,8 @@ function render() {
   elements.valor.textContent = formatBRL(
     rows.reduce((sum, row) => sum + Number(row["VALOR ABSOLUTO"] || 0), 0)
   );
-  elements.cre.textContent = rows.filter(row => row.DEPARTAMENTO === "CRE").length;
-  elements.cap.textContent = rows.filter(row => row.DEPARTAMENTO === "CAP").length;
+  elements.cre.textContent = rows.filter(row => row.DEPARTAMENTO === "Contas a Receber").length;
+  elements.cap.textContent = rows.filter(row => row.DEPARTAMENTO === "Contas a Pagar").length;
 
   renderBarChart(elements.chartBanco, countBy(rows, "BANCO"));
   renderBarChart(elements.chartCol, countBy(rows, "COLIGADA"), 18);
@@ -227,7 +226,7 @@ async function loadDashboard() {
     );
 
     elements.competencia.textContent =
-      `Visão consolidada de ${state.metadata.competencia || "competência não informada"} — CRE, CAP e Cartão`;
+      `Visão consolidada de ${state.metadata.competencia || "competência não informada"} — Contas a Receber, Contas a Pagar e Cartão`;
 
     elements.lastUpdate.textContent =
       state.metadata.gerado_em ? `Dados gerados em ${state.metadata.gerado_em}` : "";
@@ -246,7 +245,7 @@ async function loadDashboard() {
   } catch (error) {
     console.error(error);
     showError(
-      "Não foi possível carregar data/pendencias.json. Confirme se o projeto está publicado em um servidor web. Para teste local, consulte o MANUAL_TI."
+      "Não foi possível carregar os dados do dashboard. Atualize a página ou verifique se data/pendencias.json foi publicado corretamente."
     );
   }
 }
