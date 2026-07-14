@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard interno de pendências de conciliação da Tesouraria.">
+  <title>Dashboard de Gestão de Pendências de Conciliação Financeira</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <span class="hero__eyebrow">Great Schools Platform • Tesouraria</span>
+      <h1>Dashboard de Gestão de Pendências de Conciliação Financeira</h1>
+      <p id="competencia">Carregando competência...</p><p class="hero__description">Solução demonstrativa para acompanhamento de pendências e apoio ao fechamento financeiro mensal.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters" aria-label="Filtros do dashboard">
+      <div>
+        <label for="fBanco">Banco</label>
+        <select id="fBanco"><option value="">Todos</option></select>
+      </div>
+      <div>
+        <label for="fDept">Departamento</label>
+        <select id="fDept"><option value="">Todos</option></select>
+      </div>
+      <div>
+        <label for="fCol">Coligada</label>
+        <select id="fCol"><option value="">Todas</option></select>
+      </div>
+      <button id="btnLimpar" type="button">Limpar filtros</button>
+    </section>
+
+    <section class="status-message" id="statusMessage" hidden></section>
+
+    <section class="kpis" aria-label="Indicadores principais">
+      <article class="card kpi kpi--accent">
+        <span class="kpi__label">Pendências totais</span>
+        <strong class="kpi__value" id="kTotal">0</strong>
+      </article>
+      <article class="card kpi">
+        <span class="kpi__label">Valor absoluto pendente</span>
+        <strong class="kpi__value kpi__value--money" id="kValor">R$ 0,00</strong>
+      </article>
+      <article class="card kpi">
+        <span class="kpi__label">Contas a Receber</span>
+        <strong class="kpi__value" id="kCre">0</strong>
+      </article>
+      <article class="card kpi">
+        <span class="kpi__label">Contas a Pagar</span>
+        <strong class="kpi__value" id="kCap">0</strong>
+      </article>
+      <article class="card kpi closing-card" id="closingCard">
+        <span class="kpi__label">Fechamento financeiro</span>
+        <strong class="closing-card__days" id="closingDays">—</strong>
+        <span class="closing-card__date" id="closingDate">Calculando...</span>
+        <div class="closing-progress"><span id="closingProgress"></span></div>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Pendências por banco</h2>
+        <div class="chart" id="chartBanco"></div>
+      </article>
+
+      <article class="card">
+        <h2>Pendências por departamento</h2>
+        <div id="listDept"></div>
+      </article>
+
+      <article class="card card--full">
+        <h2>Pendências por coligada</h2>
+        <div class="chart chart--wide" id="chartCol"></div>
+      </article>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-card__header">
+        <h2>Detalhamento das pendências</h2>
+        <span id="tableCount">0 registros</span>
+      </div>
+      <div id="tableWrap"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Versão demonstrativa • Dados anonimizados • Projeto para portfólio</span>
+    <span id="lastUpdate"></span>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

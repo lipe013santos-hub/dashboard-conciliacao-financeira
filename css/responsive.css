@@ -1,0 +1,17 @@
+@media (max-width: 900px) {
+  .filters { grid-template-columns: 1fr 1fr; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .card--full { grid-column: auto; }
+}
+
+@media (max-width: 560px) {
+  .hero { padding-left: 4vw; padding-right: 4vw; }
+  .filters, .kpis { grid-template-columns: 1fr; }
+  .container { width: min(94vw, 1180px); }
+  .table-card__header, .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .kpi__value { font-size: 29px; }
+}
