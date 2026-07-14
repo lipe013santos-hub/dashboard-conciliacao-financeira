@@ -212,7 +212,7 @@ function clearFilters() {
 
 async function loadDashboard() {
   try {
-    const response = await fetch("data/pendencias.json", { cache: "no-store" });
+    const response = await fetch("data/pendencias.json?v=1.0.2", { cache: "no-store" });
 
     if (!response.ok) {
       throw new Error(`Falha ao carregar a base: HTTP ${response.status}`);
