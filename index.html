@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Dashboard interno de pendências de conciliação da Tesouraria.">
+  <meta name="robots" content="noindex, nofollow">
   <title>Dashboard de Gestão de Pendências de Conciliação Financeira</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -11,9 +12,9 @@
 <body>
   <header class="hero">
     <div class="hero__content">
-      <span class="hero__eyebrow">PROJETO DEMONSTRATIVO • BUSINESS ANALYTICS</span>
+      <span class="hero__eyebrow">USO INTERNO • TESOURARIA</span>
       <h1>Dashboard de Gestão de Pendências de Conciliação Financeira</h1>
-      <p id="competencia">Carregando competência...</p><p class="hero__description">Solução demonstrativa para acompanhamento de pendências e apoio ao fechamento financeiro mensal.</p>
+      <p id="competencia">Carregando competência...</p><p class="hero__description">Acompanhamento das pendências de conciliação e apoio ao fechamento financeiro mensal.</p>
     </div>
   </header>
 
@@ -53,6 +54,10 @@
         <span class="kpi__label">Contas a Pagar</span>
         <strong class="kpi__value" id="kCap">0</strong>
       </article>
+      <article class="card kpi">
+        <span class="kpi__label">Cartão</span>
+        <strong class="kpi__value" id="kCartao">0</strong>
+      </article>
       <article class="card kpi closing-card" id="closingCard">
         <span class="kpi__label">Fechamento financeiro</span>
         <strong class="closing-card__days" id="closingDays">—</strong>
@@ -88,10 +93,10 @@
   </main>
 
   <footer class="footer">
-    <span>Versão demonstrativa • Dados anonimizados • Projeto para portfólio</span>
+    <span>Uso interno • Tesouraria • Informações confidenciais</span>
     <span id="lastUpdate"></span>
   </footer>
 
-  <script src="js/app.js?v=1.0.3" defer></script>
+  <script src="js/app.js?v=2.0.0" defer></script>
 </body>
 </html>
