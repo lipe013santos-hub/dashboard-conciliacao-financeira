@@ -21,3 +21,4 @@ HTML5, CSS3, JavaScript, JSON e Excel como origem dos dados.
 5. Salve e aguarde a geração do link.
 
 > Empresas, responsáveis, históricos e valores foram anonimizados.
+Atualização para republicação do GitHub Pages.
